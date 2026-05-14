@@ -60,3 +60,5 @@ desktop.ini
 .env
 .env.*
 
+# git add . ; git commit -m "Actualizacion Principal v1.0.0" ; git push origin main
+# git tag v1 -m "Version v1" ; git push origin v1

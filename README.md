@@ -2,7 +2,7 @@
 
 VideoPro is a local educational tool for experimenting with video watermark/text cleanup workflows using Python, FFmpeg and OpenCV.
 
-> Educational and authorized-use notice: this project is intended for learning, research, and editing media you own or have explicit permission to modify. Do not use it to remove ownership marks, credits, watermarks, or identifiers from third-party content without authorization.
+> Educational and authorized-use notice: this project is intended for learning, research, and editing media you own. 
 
 ## What It Does
 
@@ -34,7 +34,7 @@ pip install -r requirements.txt
 On this Windows machine, if the `python` alias fails, use the installed Python directly:
 
 ```powershell
-C:\Users\wilde\AppData\Local\Programs\Python\Python314\python.exe -m pip install --target .vendor -r requirements.txt
+C:\Users\xxxx\AppData\Local\Programs\Python\Python314\python.exe -m pip install --target .vendor -r requirements.txt
 ```
 
 Or run:
