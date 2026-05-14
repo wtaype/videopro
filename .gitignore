@@ -1,0 +1,62 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local environments and vendored dependencies
+.venv/
+.venv*/
+venv/
+env/
+.vendor/
+
+# VideoPro generated data
+work/
+outputs/
+output/
+results/
+tmp/
+temp/
+
+# Uploaded/processed media - keep source videos out of git
+*.mp4
+*.mov
+*.m4v
+*.avi
+*.mkv
+*.webm
+*.wmv
+*.flv
+*.3gp
+*.mpg
+*.mpeg
+*.ts
+*.aac
+*.mp3
+*.wav
+*.m4a
+*.flac
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.bmp
+*.tiff
+
+# Local OS/editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.url
+.vscode/
+.idea/
+
+# Logs and local config
+*.log
+.env
+.env.*
+

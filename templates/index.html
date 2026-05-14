@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>VideoPro</title>
+    <link rel="stylesheet" href="/static/styles.css?v=8">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <div>
+          <h1>VideoPro</h1>
+          <p id="videoMeta">Carga un video para empezar</p>
+        </div>
+        <div class="top-actions">
+          <button id="selectFileBtn" type="button">Seleccionar</button>
+          <a id="downloadLink" class="download disabled" href="#" aria-disabled="true">Descargar</a>
+        </div>
+      </header>
+
+      <section class="workspace">
+        <div class="viewer">
+          <label id="dropZone" class="drop-zone">
+            <input id="fileInput" type="file" accept="video/*">
+            <span>Arrastra o selecciona un video</span>
+          </label>
+
+          <div id="stage" class="stage hidden">
+            <video id="video" playsinline></video>
+            <canvas id="overlay"></canvas>
+          </div>
+        </div>
+
+        <aside class="panel">
+          <section class="control-strip" aria-label="Controles de vista previa">
+            <button id="playBtn" type="button" disabled title="Reproducir">
+              <span class="icon">Play</span>
+            </button>
+            <button id="pauseBtn" type="button" disabled title="Pausar">
+              <span class="icon">Pause</span>
+            </button>
+            <button id="sourceViewBtn" class="active" type="button" disabled>Original</button>
+            <button id="resultViewBtn" type="button" disabled>Resultado</button>
+          </section>
+
+          <div class="field">
+            <label>Modo</label>
+            <select id="mode">
+              <option value="delogo" selected title="Filtro rapido de FFmpeg para marcas fijas. Suaviza la zona usando bordes cercanos.">Delogo</option>
+              <option value="solid" title="Rellena todo el rectangulo seleccionado con inpainting de OpenCV.">Rectangulo</option>
+              <option value="clone" title="Copia automaticamente una zona vecina parecida y la mezcla sobre la marca.">Clonar</option>
+            </select>
+            <p id="modeHelp" class="hint">Filtro rapido para marcas fijas. Suele ser el primer intento.</p>
+          </div>
+
+          <div class="grid-2">
+            <div class="field">
+              <label>Metodo</label>
+              <select id="method">
+                <option value="telea">Telea</option>
+                <option value="ns">NS</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Preset</label>
+              <select id="preset">
+                <option value="slow">Slow</option>
+                <option value="medium">Medium</option>
+                <option value="veryslow">Veryslow</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sliders">
+            <label>Grow <output id="maskGrowValue">6</output></label>
+            <input id="maskGrow" type="range" min="0" max="30" value="6">
+
+            <label>Blur <output id="maskBlurValue">1</output></label>
+            <input id="maskBlur" type="range" min="0" max="12" value="1">
+
+            <label>Radius <output id="radiusValue">3</output></label>
+            <input id="radius" type="range" min="1" max="12" value="3">
+
+            <label>CRF <output id="crfValue">16</output></label>
+            <input id="crf" type="range" min="10" max="28" value="16">
+
+            <label>Feather <output id="featherValue">8</output></label>
+            <input id="feather" type="range" min="0" max="60" value="8">
+          </div>
+
+          <div class="tools">
+            <button id="pickTarget" class="active" type="button" title="Selecciona el rectangulo que cubre la marca o texto que quieres borrar.">Zona</button>
+          </div>
+
+          <div class="coords">
+            <div><span>Zona</span><strong id="targetText">-</strong></div>
+          </div>
+
+          <button id="processBtn" class="primary" type="button" disabled>
+            <span id="processSpinner" class="btn-spinner hidden"></span>
+            <span id="processLabel">Procesar</span>
+          </button>
+          <div id="status" class="status">
+            <span id="statusSpinner" class="status-spinner hidden"></span>
+            <span id="statusText">Esperando video</span>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script src="/static/app.js?v=8"></script>
+  </body>
+</html>
